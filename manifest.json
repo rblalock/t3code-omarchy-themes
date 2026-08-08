@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "format": "vscode-color-theme",
+  "compatibility": {
+    "t3code": ">=0.0.32"
+  },
+  "source": {
+    "repository": "https://github.com/basecamp/omarchy.git",
+    "commit": "b925431025e02c9c438b27bd8157dc36c847a6a5"
+  },
+  "themeCount": 22,
+  "themes": [
+    {
+      "id": "catppuccin",
+      "name": "Omarchy — Catppuccin",
+      "appearance": "dark",
+      "file": "themes/catppuccin.json",
+      "source": "themes/catppuccin/colors.toml",
+      "sourceSha256": "a7eddcf3342ee0bee5df5ed7aad71c0e8c07ba5549bba7e040064fc5abc09eea",
+      "sha256": "77e4674a4a68e4805f0e56ec562e6097b79cff56ff706cebb8d04ca20e2be9e6",
+      "colorCount": 664
+    },
+    {
+      "id": "catppuccin-latte",
+      "name": "Omarchy — Catppuccin Latte",
+      "appearance": "light",
+      "file": "themes/catppuccin-latte.json",
+      "source": "themes/catppuccin-latte/colors.toml",
+      "sourceSha256": "071e27fe9b0dd7ee0063c7a3a55288648dcc6ac05a6cf7702caeb51c9ca4398e",
+      "sha256": "7561e3e7e5b7b38b0243e6c180e5a88e60d4d14633b641261686e03b430439ee",
+      "colorCount": 664
+    },
+    {
+      "id": "ethereal",
+      "name": "Omarchy — Ethereal",
+      "appearance": "dark",
+      "file": "themes/ethereal.json",
+      "source": "themes/ethereal/colors.toml",
+      "sourceSha256": "411a9316828a0251d960e4a449ed7253251ac83f4589e6833a8db0458d5b733a",
+      "sha256": "bb15a78035ee4d703ed05100f97e12d98978f5b659f66a70df8cbe392ddb3971",
+      "colorCount": 664
+    },
+    {
+      "id": "everforest",
+      "name": "Omarchy — Everforest",
+      "appearance": "dark",
+      "file": "themes/everforest.json",
+      "source": "themes/everforest/colors.toml",
+      "sourceSha256": "1adc95c8b6ee34d71106bacf23079f14667b82ec7d8f0b7a478ce3f8d57d1c09",
+      "sha256": "585aec656c676b22d98fdf49d7c5f7de0b7eb5b14837906ddf82f55fe8eaf243",
+      "colorCount": 664
+    },
+    {
+      "id": "flexoki-light",
+      "name": "Omarchy — Flexoki Light",
+      "appearance": "light",
+      "file": "themes/flexoki-light.json",
+      "source": "themes/flexoki-light/colors.toml",
+      "sourceSha256": "bb3b5c43fc247f7e2f874c2b5b8e1c32f102245e55addb63bb0a2e7df9351ec7",
+      "sha256": "67ef0fe09446a98afdfd4a3cf52e8d13b233ca3babd0c8a5d98b6aa987db5878",
+      "colorCount": 664
+    },
+    {
+      "id": "gruvbox",
+      "name": "Omarchy — Gruvbox",
+      "appearance": "dark",
+      "file": "themes/gruvbox.json",
+      "source": "themes/gruvbox/colors.toml",
+      "sourceSha256": "dc30923fe0f19220ff8087f7830c3e7aa5760829b7f2d2f9a10cadc17e02abe0",
+      "sha256": "ec192b248b7a9c1cc9a19430a2c06f5f2012d8194af6e5ec3d3e434d76cbcfe4",
+      "colorCount": 664
+    },
+    {
+      "id": "hackerman",
+      "name": "Omarchy — Hackerman",
+      "appearance": "dark",
+      "file": "themes/hackerman.json",
+      "source": "themes/hackerman/colors.toml",
+      "sourceSha256": "cf921c499dc64223631fc3a9a1e7826465bf5cbad2c09526ca4d430b56233a3d",
+      "sha256": "54969b3d16450a100fad25becdbf3403d2eb77f11631ee2acb2ebc67a905a0f2",
+      "colorCount": 664
+    },
+    {
+      "id": "kanagawa",
+      "name": "Omarchy — Kanagawa",
+      "appearance": "dark",
+      "file": "themes/kanagawa.json",
+      "source": "themes/kanagawa/colors.toml",
+      "sourceSha256": "93c0ad7187196f39350b940b7e0f100305ab0c72aba19a621d696df715edb953",
+      "sha256": "91c2a843259ab8aa53ea55e568676ef3839f7133cd2c90b817549abf6f5e95f0",
+      "colorCount": 664
+    },
+    {
+      "id": "last-horizon",
+      "name": "Omarchy — Last Horizon",
+      "appearance": "dark",
+      "file": "themes/last-horizon.json",
+      "source": "themes/last-horizon/colors.toml",
+      "sourceSha256": "2e03df6d3283409061b959851f0e5cb2bb4e6acc56628fd5debad37741a9751b",
+      "sha256": "8e65e108473fc3c0df7dc9bd467514fc8733d8ffad62b67c8fd74ff95d1cf2c4",
+      "colorCount": 664
+    },
+    {
+      "id": "lumon",
+      "name": "Omarchy — Lumon",
+      "appearance": "dark",
+      "file": "themes/lumon.json",
+      "source": "themes/lumon/colors.toml",
+      "sourceSha256": "bafd2347d54e8e44774ffb3243895482e9ed23fe45aba269200855f75cc2925c",
+      "sha256": "9b936ae2d4a81a129340c51ae120f82ee1f4788b40a4ac283f2a462d49a36326",
+      "colorCount": 664
+    },
+    {
+      "id": "lupine",
+      "name": "Omarchy — Lupine",
+      "appearance": "light",
+      "file": "themes/lupine.json",
+      "source": "themes/lupine/colors.toml",
+      "sourceSha256": "c3ffc08fe854a1488dc47eddca43dc43aaada2e89c2a747afb72fed4519120bd",
+      "sha256": "d3984bed9dda648606eb5ad59903d7c71d076dc4912e701520c9d24bb58733fb",
+      "colorCount": 664
+    },
+    {
+      "id": "matte-black",
+      "name": "Omarchy — Matte Black",
+      "appearance": "dark",
+      "file": "themes/matte-black.json",
+      "source": "themes/matte-black/colors.toml",
+      "sourceSha256": "71437ba25539371740722baa01de9ffde2dd2d5f35d448a7432ab51adb248c5a",
+      "sha256": "b7b74fdfdd130f8708665f67f5b3af8c5b1f82af070e0326bb5c437b6cff56db",
+      "colorCount": 664
+    },
+    {
+      "id": "miasma",
+      "name": "Omarchy — Miasma",
+      "appearance": "dark",
+      "file": "themes/miasma.json",
+      "source": "themes/miasma/colors.toml",
+      "sourceSha256": "ea38c4fb07b93938a4f3a1ec3970b99270a3ad0a4e648d1065185b1deff5acfa",
+      "sha256": "06c7a015c5a85153d4b4905de4f1df3946e8c22741133140f84082979015b0a6",
+      "colorCount": 664
+    },
+    {
+      "id": "nord",
+      "name": "Omarchy — Nord",
+      "appearance": "dark",
+      "file": "themes/nord.json",
+      "source": "themes/nord/colors.toml",
+      "sourceSha256": "62d1739a488db2a66b88f2f054579bdfd08c4ec771d2acf5659b9f9d976c57e2",
+      "sha256": "ebcc02cb72923448db7b5ad1a494443936b5dc56e5142ec230ffa681e0f2a0c6",
+      "colorCount": 664
+    },
+    {
+      "id": "osaka-jade",
+      "name": "Omarchy — Osaka Jade",
+      "appearance": "dark",
+      "file": "themes/osaka-jade.json",
+      "source": "themes/osaka-jade/colors.toml",
+      "sourceSha256": "4e6b6f1c49e38dfad7a248a9a0e456f4bfb84752837bc0dcd79c7e88ae2aaa7c",
+      "sha256": "b5cea778b15d0b835954c1092247e5e2fa4916ccbae865181a6d038310fd419b",
+      "colorCount": 664
+    },
+    {
+      "id": "retro-82",
+      "name": "Omarchy — Retro 82",
+      "appearance": "dark",
+      "file": "themes/retro-82.json",
+      "source": "themes/retro-82/colors.toml",
+      "sourceSha256": "00a3ddc589250e02a331000f62b245d48dbc51211295289b94090a305ba8310b",
+      "sha256": "34ab57a6d52ca1796efd3063b56b05b6afcada36dfcce02b9918ab35ec5ebf50",
+      "colorCount": 664
+    },
+    {
+      "id": "ristretto",
+      "name": "Omarchy — Ristretto",
+      "appearance": "dark",
+      "file": "themes/ristretto.json",
+      "source": "themes/ristretto/colors.toml",
+      "sourceSha256": "a256444c82c41ceb7203280414a6bd7540e7044d1e54943a3557733a50a287d4",
+      "sha256": "c631cdb36637e3c002dee8517799d09581205f8212fe850fec7cffe2905ca3d7",
+      "colorCount": 664
+    },
+    {
+      "id": "rose-pine",
+      "name": "Omarchy — Rose Pine",
+      "appearance": "light",
+      "file": "themes/rose-pine.json",
+      "source": "themes/rose-pine/colors.toml",
+      "sourceSha256": "c9d45f2434edc45520d9a05765b88d42d3053796b6531b4be3d6cc34d2839ae1",
+      "sha256": "05829cdd54dd9ff25edd86a5f0d6a545b8bf521582815c62d64d261f8d979b78",
+      "colorCount": 664
+    },
+    {
+      "id": "solitude",
+      "name": "Omarchy — Solitude",
+      "appearance": "dark",
+      "file": "themes/solitude.json",
+      "source": "themes/solitude/colors.toml",
+      "sourceSha256": "7307db1d52dfc396f6d185c5447517b7a66cea20db9f39158eb56a2a1f2c3ef4",
+      "sha256": "90cc8f51a7d46fea3b4e1b7c02acb7e0fd2bbbc33c2eddacb64207ff589dcb7d",
+      "colorCount": 664
+    },
+    {
+      "id": "tokyo-night",
+      "name": "Omarchy — Tokyo Night",
+      "appearance": "dark",
+      "file": "themes/tokyo-night.json",
+      "source": "themes/tokyo-night/colors.toml",
+      "sourceSha256": "8b5f53ba35b9305aafa72776dd56ea2029faaf29015e2e42db5e19ef698a8e0e",
+      "sha256": "2885bcf0fa5637198d8977b1a7ad363b45cbe610a1e67c0de91eef087e3e93ce",
+      "colorCount": 664
+    },
+    {
+      "id": "vantablack",
+      "name": "Omarchy — Vantablack",
+      "appearance": "dark",
+      "file": "themes/vantablack.json",
+      "source": "themes/vantablack/colors.toml",
+      "sourceSha256": "8a9272c46b4eeeb0376026e81586d636b6ff6e4916aadf5a0aa99980567efe33",
+      "sha256": "e421e2f2c281b268fd66f9e981e9c251289381aba5acbf5347fb1037ad1d1b8d",
+      "colorCount": 664
+    },
+    {
+      "id": "white",
+      "name": "Omarchy — White",
+      "appearance": "light",
+      "file": "themes/white.json",
+      "source": "themes/white/colors.toml",
+      "sourceSha256": "fd1ed111b8fb919bee5f497416b810405927a7c3c1992571513956b1a53795b3",
+      "sha256": "763100b2df929ce51b12efb4e925d4b8ea2317ae5ddd7224648a4bc7c03c715b",
+      "colorCount": 664
+    }
+  ]
+}

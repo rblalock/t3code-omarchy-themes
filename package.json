@@ -1,0 +1,15 @@
+{
+  "name": "omarchy-t3code-themes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/verify.mjs && node scripts/build.mjs --check",
+    "test": "npm run check"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
