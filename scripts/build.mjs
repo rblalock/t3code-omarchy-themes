@@ -1,11 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { cp, mkdtemp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import {
   catalogPath,
+  communityPalettesDirectory,
+  communitySourceConfigPath,
   humanizeThemeSlug,
   manifestPath,
   readJson,
@@ -74,41 +76,44 @@ async function listOfficialThemes(source) {
     .sort();
 }
 
-async function renderTheme(source, slug, temporaryRoot) {
-  const themeSource = join(source, "themes", slug);
-  const colorsPath = join(themeSource, "colors.toml");
+async function renderTheme(templateSource, definition, temporaryRoot) {
+  const colorsPath = join(definition.themeSource, "colors.toml");
   await stat(colorsPath).catch(() => {
-    throw new Error(`Official theme ${slug} has no colors.toml.`);
+    throw new Error(`${definition.collection} theme ${definition.id} has no colors.toml.`);
   });
 
-  const isolatedHome = join(temporaryRoot, "homes", slug);
+  const isolatedHome = join(temporaryRoot, "homes", definition.collection, definition.id);
   const stagedTheme = join(isolatedHome, ".local", "state", "omarchy", "current", "next-theme");
   await mkdir(stagedTheme, { recursive: true });
-  await cp(themeSource, stagedTheme, { recursive: true });
+  await cp(definition.themeSource, stagedTheme, { recursive: true });
 
   const environment = {
     ...process.env,
     HOME: isolatedHome,
-    OMARCHY_PATH: source,
-    PATH: `${join(source, "bin")}:${process.env.PATH ?? ""}`,
+    OMARCHY_PATH: templateSource,
+    PATH: `${join(templateSource, "bin")}:${process.env.PATH ?? ""}`,
   };
-  run("bash", [join(source, "bin", "omarchy-theme-set-templates")], { env: environment });
+  run("bash", [join(templateSource, "bin", "omarchy-theme-set-templates")], {
+    env: environment,
+  });
 
   const generatedPath = join(stagedTheme, "vscode-theme.json");
   const generated = JSON.parse(await readFile(generatedPath, "utf8"));
-  const displayName = humanizeThemeSlug(slug);
-  generated.name = `Omarchy — ${displayName}`;
+  generated.name = `Omarchy — ${definition.name}`;
 
   const contents = stableJson(generated);
   const colorsSource = await readFile(colorsPath, "utf8");
   return {
     contents,
     manifestEntry: {
-      id: slug,
+      id: definition.id,
       name: generated.name,
+      collection: definition.collection,
       appearance: generated.type,
-      file: `themes/${slug}.json`,
-      source: `themes/${slug}/colors.toml`,
+      file: `themes/${definition.id}.json`,
+      license: definition.license,
+      copyright: definition.copyright,
+      source: definition.source,
       sourceSha256: sha256(colorsSource),
       sha256: sha256(contents),
       colorCount: Object.keys(generated.colors ?? {}).length,
@@ -116,23 +121,118 @@ async function renderTheme(source, slug, temporaryRoot) {
   };
 }
 
-async function generate(config, source, temporaryRoot) {
+async function officialDefinitions(config, source) {
   const slugs = await listOfficialThemes(source);
-  const rendered = [];
+  return slugs.map((slug) => ({
+    id: slug,
+    name: humanizeThemeSlug(slug),
+    collection: "official",
+    license: "MIT",
+    copyright: "Copyright (c) David Heinemeier Hansson",
+    themeSource: join(source, "themes", slug),
+    source: {
+      kind: "official",
+      repository: config.repository,
+      commit: config.commit,
+      path: `themes/${slug}/colors.toml`,
+    },
+  }));
+}
 
-  for (const slug of slugs) {
-    rendered.push([slug, await renderTheme(source, slug, temporaryRoot)]);
+function communityDefinitions(config) {
+  if (config.schemaVersion !== 1 || !Array.isArray(config.themes)) {
+    throw new Error("sources/community.json has an unsupported schema.");
   }
 
+  return [...config.themes]
+    .sort((left, right) => left.id.localeCompare(right.id))
+    .map((entry) => {
+      const palettePath = resolve(repoRoot, entry.palette);
+      if (!palettePath.startsWith(`${communityPalettesDirectory}/`)) {
+        throw new Error(`${entry.id} palette must be inside sources/community/.`);
+      }
+      if (entry.license !== "MIT") {
+        throw new Error(`${entry.id} is not licensed for this MIT collection.`);
+      }
+
+      return {
+        id: entry.id,
+        name: entry.name,
+        collection: "community",
+        license: entry.license,
+        copyright: entry.copyright,
+        themeSource: dirname(palettePath),
+        source: {
+          kind: "community",
+          palette: entry.palette,
+          ...(entry.upstream ? { upstream: entry.upstream } : {}),
+          ...(entry.note ? { note: entry.note } : {}),
+        },
+      };
+    });
+}
+
+function catalogTable(themes, includeSource) {
+  const headings = includeSource
+    ? ["| Theme | Appearance | Source | Download |", "| --- | --- | --- | --- |"]
+    : ["| Theme | Appearance | Download |", "| --- | --- | --- |"];
+
+  const rows = themes.map(([slug, theme]) => {
+    const { appearance, name, source } = theme.manifestEntry;
+    const displayName = name.replace("Omarchy — ", "");
+    if (!includeSource) {
+      return `| ${displayName} | ${appearance} | [${slug}.json](themes/${slug}.json) |`;
+    }
+
+    const sourceLinks = [`[palette](${source.palette})`];
+    if (source.upstream) {
+      sourceLinks.push(
+        `[upstream](${source.upstream.repository.replace(/\.git$/, "")}/tree/${source.upstream.commit})`,
+      );
+    }
+    return `| ${displayName} | ${appearance} | ${sourceLinks.join(", ")} | [${slug}.json](themes/${slug}.json) |`;
+  });
+
+  return [...headings, ...rows];
+}
+
+async function generate(omarchyConfig, communityConfig, source, temporaryRoot) {
+  const definitions = [
+    ...(await officialDefinitions(omarchyConfig, source)),
+    ...communityDefinitions(communityConfig),
+  ];
+  const ids = new Set();
+  for (const definition of definitions) {
+    if (ids.has(definition.id)) throw new Error(`Duplicate theme id: ${definition.id}`);
+    ids.add(definition.id);
+  }
+
+  const rendered = [];
+  for (const definition of definitions) {
+    rendered.push([
+      definition.id,
+      await renderTheme(source, definition, temporaryRoot),
+    ]);
+  }
+
+  const official = rendered.filter(([, theme]) => theme.manifestEntry.collection === "official");
+  const community = rendered.filter(([, theme]) => theme.manifestEntry.collection === "community");
   const manifest = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     format: "vscode-color-theme",
     compatibility: {
       t3code: ">=0.0.32",
     },
-    source: {
-      repository: config.repository,
-      commit: config.commit,
+    sources: {
+      omarchy: {
+        repository: omarchyConfig.repository,
+        commit: omarchyConfig.commit,
+      },
+      community: "sources/community.json",
+    },
+    collections: {
+      official: official.length,
+      community: community.length,
     },
     themeCount: rendered.length,
     themes: rendered.map(([, theme]) => theme.manifestEntry),
@@ -141,14 +241,17 @@ async function generate(config, source, temporaryRoot) {
   const catalog = [
     "# Theme catalog",
     "",
-    `${rendered.length} official Omarchy color themes generated for T3 Code.`,
+    `${rendered.length} Omarchy color themes generated for T3 Code: ${official.length} official and ${community.length} community themes.`,
     "",
-    "| Theme | Appearance | Download |",
-    "| --- | --- | --- |",
-    ...rendered.map(([slug, theme]) => {
-      const { appearance, name } = theme.manifestEntry;
-      return `| ${name.replace("Omarchy — ", "")} | ${appearance} | [${slug}.json](themes/${slug}.json) |`;
-    }),
+    "## Official Omarchy themes",
+    "",
+    ...catalogTable(official, false),
+    "",
+    "## Community themes",
+    "",
+    "Community themes are included only when their palette has compatible redistribution terms and traceable attribution.",
+    "",
+    ...catalogTable(community, true),
     "",
   ].join("\n");
 
@@ -242,18 +345,23 @@ async function writeGenerated(generated, temporaryRoot) {
 
 export async function main(argv = process.argv.slice(2)) {
   const options = parseArguments(argv);
-  const config = await readJson(sourceConfigPath);
+  const omarchyConfig = await readJson(sourceConfigPath);
+  const communityConfig = await readJson(communitySourceConfigPath);
   const temporaryRoot = await mkdtemp(join(tmpdir(), "omarchy-t3code-themes-"));
 
   try {
-    const source = await acquireSource(config, options.source, temporaryRoot);
-    const generated = await generate(config, source, temporaryRoot);
+    const source = await acquireSource(omarchyConfig, options.source, temporaryRoot);
+    const generated = await generate(omarchyConfig, communityConfig, source, temporaryRoot);
     if (options.check) {
       await assertCurrent(generated);
-      console.log(`Verified ${generated.rendered.length} generated themes against ${config.commit}.`);
+      console.log(
+        `Verified ${generated.rendered.length} generated themes against ${omarchyConfig.commit}.`,
+      );
     } else {
       await writeGenerated(generated, temporaryRoot);
-      console.log(`Generated ${generated.rendered.length} themes from Omarchy ${config.commit}.`);
+      console.log(
+        `Generated ${generated.rendered.length} themes from Omarchy ${omarchyConfig.commit}.`,
+      );
     }
   } finally {
     await rm(temporaryRoot, { recursive: true, force: true });

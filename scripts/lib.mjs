@@ -9,6 +9,8 @@ export const themesDirectory = resolve(repoRoot, "themes");
 export const manifestPath = resolve(repoRoot, "manifest.json");
 export const catalogPath = resolve(repoRoot, "THEMES.md");
 export const sourceConfigPath = resolve(repoRoot, "sources", "omarchy.json");
+export const communitySourceConfigPath = resolve(repoRoot, "sources", "community.json");
+export const communityPalettesDirectory = resolve(repoRoot, "sources", "community");
 export const maxThemeFileBytes = 256 * 1024;
 
 export async function readJson(path) {

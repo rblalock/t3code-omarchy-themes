@@ -1,11 +1,35 @@
 Omarchy themes for T3 Code
 
-This project generates T3 Code-importable color theme files from the official Omarchy source.
+This project generates T3 Code-importable color theme files from Omarchy source palettes.
 
 Omarchy
 Source: https://github.com/basecamp/omarchy
 Copyright (c) David Heinemeier Hansson
 License: MIT
+
+Artemis and Mars themes
+Sources: https://github.com/steve-lohmeyer/omarchy-artemis-theme
+         https://github.com/steve-lohmeyer/omarchy-mars-theme
+Copyright (c) 2026 Steve Lohmeyer (Artemis)
+Copyright (c) 2025 Steve Lohmeyer (Mars)
+License: MIT
+
+Blackturq theme
+Source: https://github.com/HANCORE-linux/omarchy-blackturq-theme
+Copyright (c) 2025 HANCORE
+License: MIT
+
+Nagai Poolside theme
+Source: https://github.com/mwaltzer/omarchy-nagai-poolside-theme
+Copyright (c) 2025 mcw
+License: MIT
+
+TAC 1, TAC USA, and local community palette refinements
+Copyright (c) 2026 Rick Blalock
+License: MIT
+
+TAC 1 was generated with Aether. TAC USA is based on Steve Lohmeyer's MIT-licensed Artemis palette.
+The Mars palette includes local green and cyan contrast refinements by Rick Blalock.
 
 T3 Code
 Source: https://github.com/pingdotgg/t3code
@@ -15,10 +39,8 @@ License: MIT
 The T3 Code source is referenced for file-format compatibility. No T3 Code source file is copied
 into this repository.
 
-The full MIT license text covering this repository is in LICENSE. Omarchy's MIT license requires
-its copyright and permission notice to accompany substantial copies; that notice follows.
-
-Copyright (c) David Heinemeier Hansson
+The following MIT permission and warranty terms apply separately to each MIT-licensed work and
+copyright notice above:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

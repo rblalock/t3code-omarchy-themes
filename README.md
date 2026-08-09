@@ -1,6 +1,7 @@
 # Omarchy themes for T3 Code
 
-The official Omarchy color themes, packaged as JSON files that T3 Code can import.
+Official and selected community Omarchy color themes, packaged as JSON files that T3 Code can
+import.
 
 This repository contains colors only. It does not include or modify Omarchy wallpapers, fonts,
 icons, application settings, or desktop configuration. It also does not automatically switch T3
@@ -23,14 +24,26 @@ avoid collisions between themes.
 
 Browse the human-readable [`THEMES.md`](THEMES.md) catalog or the generated
 [`manifest.json`](manifest.json). The manifest is the canonical machine-readable index. It records
-every theme's appearance, source path, source checksum, output checksum, and the exact Omarchy
-commit used to build the collection.
+every theme's collection, appearance, license, provenance, source checksum, and output checksum.
+
+The catalog currently has two collections:
+
+- **Official:** themes generated from the pinned `basecamp/omarchy` source revision.
+- **Community:** committed palette snapshots with traceable authorship and MIT-compatible
+  redistribution terms. This includes TAC 1, TAC USA, and Rick Blalock's locally refined Mars
+  palette.
+
+Community themes without a redistribution license are not copied into this repository. GPL themes
+are also kept out so every downloadable file can remain under MIT-compatible terms.
 
 ## How generation works
 
 The build uses Omarchy's own pinned source checkout, semantic color resolver, and generated VS Code
-theme template. T3 Code already knows how to import VS Code color themes and translate their
-workbench colors into its application theme roles.
+theme template. Official palettes come from that checkout. Community palettes are committed under
+[`sources/community/`](sources/community/) and described in
+[`sources/community.json`](sources/community.json), including upstream commits and variant notes.
+T3 Code already knows how to import VS Code color themes and translate their workbench colors into
+its application theme roles.
 
 Generated JSON is committed intentionally. People installing a theme need only the selected file;
 they do not need Node.js, Omarchy, or this build system.
@@ -59,8 +72,11 @@ Verify the committed collection and reproduce it from the pinned source:
 npm test
 ```
 
-To update the collection, change the commit in [`sources/omarchy.json`](sources/omarchy.json), run
-the build and verification commands, and review the resulting theme and manifest changes together.
+To update the official collection, change the commit in
+[`sources/omarchy.json`](sources/omarchy.json). To add or update a community theme, commit its
+`colors.toml` snapshot and update [`sources/community.json`](sources/community.json). Then run the
+build and verification commands and review the source, catalog, manifest, and theme changes
+together.
 
 ## Compatibility
 
@@ -71,14 +87,14 @@ selection follow Omarchy while individual ANSI colors remain T3 Code-controlled.
 
 ## Attribution
 
-Omarchy is copyright David Heinemeier Hansson and released under the MIT License. T3 Code is
-copyright T3 Tools Inc. and released under the MIT License. See [`NOTICE`](NOTICE) for source links
-and attribution details.
+Omarchy is copyright David Heinemeier Hansson and released under the MIT License. Community themes
+retain their author attribution. T3 Code is copyright T3 Tools Inc. and released under the MIT
+License. See [`NOTICE`](NOTICE) for source links and attribution details.
 
 This is an independent compatibility project. It is not an official release of Omarchy or T3 Code.
 
 ## License
 
 The generator and repository documentation are released under the [MIT License](LICENSE). Generated
-theme files are derived from the official Omarchy theme definitions and template; Omarchy's MIT
-license and copyright notice are reproduced in [`NOTICE`](NOTICE).
+theme files are derived from Omarchy's MIT-licensed template and the attributed MIT community
+palettes listed in the manifest. Required notices are reproduced in [`NOTICE`](NOTICE).

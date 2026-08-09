@@ -1,13 +1,15 @@
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import {
+  communitySourceConfigPath,
   isSupportedColor,
   listJsonThemeFiles,
   manifestPath,
   maxThemeFileBytes,
   readJson,
+  repoRoot,
   sha256,
   sourceConfigPath,
   themesDirectory,
@@ -26,21 +28,43 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function equal(left, right) {
+  return JSON.stringify(left) === JSON.stringify(right);
+}
+
 export async function main() {
-  const source = await readJson(sourceConfigPath);
+  const omarchySource = await readJson(sourceConfigPath);
+  const communitySource = await readJson(communitySourceConfigPath);
   const manifest = await readJson(manifestPath);
   const files = await listJsonThemeFiles();
 
-  assert(manifest.schemaVersion === 1, "Unsupported manifest schemaVersion.");
+  assert(manifest.schemaVersion === 2, "Unsupported manifest schemaVersion.");
   assert(manifest.format === "vscode-color-theme", "Unexpected generated theme format.");
-  assert(manifest.source?.repository === source.repository, "Manifest source repository drifted.");
-  assert(manifest.source?.commit === source.commit, "Manifest source commit drifted.");
+  assert(
+    manifest.sources?.omarchy?.repository === omarchySource.repository,
+    "Manifest Omarchy repository drifted.",
+  );
+  assert(
+    manifest.sources?.omarchy?.commit === omarchySource.commit,
+    "Manifest Omarchy commit drifted.",
+  );
+  assert(
+    manifest.sources?.community === "sources/community.json",
+    "Manifest community source drifted.",
+  );
   assert(manifest.themeCount === manifest.themes?.length, "Manifest themeCount is incorrect.");
   assert(files.length === manifest.themeCount, "Theme file count does not match the manifest.");
+
+  const communityById = new Map();
+  for (const source of communitySource.themes ?? []) {
+    assert(!communityById.has(source.id), `Duplicate community source id: ${source.id}`);
+    communityById.set(source.id, source);
+  }
 
   const ids = new Set();
   const names = new Set();
   const manifestFiles = new Set();
+  const collectionCounts = { official: 0, community: 0 };
 
   for (const entry of manifest.themes) {
     assert(!ids.has(entry.id), `Duplicate theme id: ${entry.id}`);
@@ -49,6 +73,44 @@ export async function main() {
     ids.add(entry.id);
     names.add(entry.name);
     manifestFiles.add(entry.file);
+
+    assert(
+      entry.collection === "official" || entry.collection === "community",
+      `${entry.id} has an invalid collection.`,
+    );
+    collectionCounts[entry.collection] += 1;
+    assert(entry.license === "MIT", `${entry.id} is not MIT licensed.`);
+    assert(typeof entry.copyright === "string", `${entry.id} lacks copyright attribution.`);
+
+    if (entry.collection === "official") {
+      assert(entry.source?.kind === "official", `${entry.id} has invalid official provenance.`);
+      assert(
+        entry.source.repository === omarchySource.repository,
+        `${entry.id} official source repository drifted.`,
+      );
+      assert(
+        entry.source.commit === omarchySource.commit,
+        `${entry.id} official source commit drifted.`,
+      );
+      assert(
+        entry.source.path === `themes/${entry.id}/colors.toml`,
+        `${entry.id} official source path drifted.`,
+      );
+    } else {
+      const source = communityById.get(entry.id);
+      assert(source, `${entry.id} is missing from sources/community.json.`);
+      assert(entry.name === `Omarchy — ${source.name}`, `${entry.id} community name drifted.`);
+      assert(entry.license === source.license, `${entry.id} community license drifted.`);
+      assert(entry.copyright === source.copyright, `${entry.id} copyright drifted.`);
+      assert(entry.source?.kind === "community", `${entry.id} has invalid community provenance.`);
+      assert(entry.source.palette === source.palette, `${entry.id} palette path drifted.`);
+      assert(equal(entry.source.upstream, source.upstream), `${entry.id} upstream source drifted.`);
+      assert(entry.source.note === source.note, `${entry.id} source note drifted.`);
+
+      const palette = await readFile(resolve(repoRoot, source.palette), "utf8");
+      assert(sha256(palette) === entry.sourceSha256, `${entry.id} palette checksum drifted.`);
+      communityById.delete(entry.id);
+    }
 
     const expectedFile = `themes/${entry.id}.json`;
     assert(entry.file === expectedFile, `${entry.id} has unexpected file path ${entry.file}.`);
@@ -80,11 +142,23 @@ export async function main() {
     }
   }
 
+  assert(communityById.size === 0, "A community source is missing from the manifest.");
+  assert(
+    manifest.collections?.official === collectionCounts.official,
+    "Official collection count is incorrect.",
+  );
+  assert(
+    manifest.collections?.community === collectionCounts.community,
+    "Community collection count is incorrect.",
+  );
+
   for (const file of files) {
     assert(manifestFiles.has(`themes/${file}`), `themes/${file} is missing from manifest.`);
   }
 
-  console.log(`Verified ${files.length} T3 Code-importable Omarchy themes.`);
+  console.log(
+    `Verified ${files.length} T3 Code-importable themes (${collectionCounts.official} official, ${collectionCounts.community} community).`,
+  );
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

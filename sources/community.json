@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "artemis",
+      "name": "Artemis",
+      "palette": "sources/community/artemis/colors.toml",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Steve Lohmeyer",
+      "upstream": {
+        "repository": "https://github.com/steve-lohmeyer/omarchy-artemis-theme.git",
+        "commit": "646925c9dafe13d53681c11b78ef1b06f09ad10e"
+      }
+    },
+    {
+      "id": "blackturq",
+      "name": "Blackturq",
+      "palette": "sources/community/blackturq/colors.toml",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 HANCORE",
+      "upstream": {
+        "repository": "https://github.com/HANCORE-linux/omarchy-blackturq-theme.git",
+        "commit": "724a6aef15e6f6b1bf472f73156e8bc9239d6d19"
+      }
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "palette": "sources/community/mars/colors.toml",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 Steve Lohmeyer; local palette refinements Copyright (c) 2026 Rick Blalock",
+      "upstream": {
+        "repository": "https://github.com/steve-lohmeyer/omarchy-mars-theme.git",
+        "commit": "255a8cb5331fc41cc9f976c643dbe5f9db38f4fd"
+      },
+      "note": "Uses Rick Blalock's installed Mars variant with improved green and cyan contrast."
+    },
+    {
+      "id": "nagai-poolside",
+      "name": "Nagai Poolside",
+      "palette": "sources/community/nagai-poolside/colors.toml",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 mcw",
+      "upstream": {
+        "repository": "https://github.com/mwaltzer/omarchy-nagai-poolside-theme.git",
+        "commit": "37b9f95e26fd3e1152bfee2a8766328bdb5eb13a"
+      },
+      "note": "The committed colors.toml snapshot was derived from the installed theme's Alacritty palette."
+    },
+    {
+      "id": "tac-1",
+      "name": "TAC 1",
+      "palette": "sources/community/tac-1/colors.toml",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Rick Blalock",
+      "note": "Rick Blalock-owned palette generated with Aether."
+    },
+    {
+      "id": "tac-usa",
+      "name": "TAC USA",
+      "palette": "sources/community/tac-usa/colors.toml",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Rick Blalock; based on the MIT-licensed Artemis palette by Steve Lohmeyer",
+      "upstream": {
+        "repository": "https://github.com/steve-lohmeyer/omarchy-artemis-theme.git",
+        "commit": "646925c9dafe13d53681c11b78ef1b06f09ad10e"
+      }
+    }
+  ]
+}
